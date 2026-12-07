@@ -1,0 +1,9 @@
+﻿venv_*/
+__pycache__/
+*.wav
+*.bak
+*.tmp
+memoire_raphael.json
+calibrage_memoire.json
+index_documents_v2.json
+documents_raphael/

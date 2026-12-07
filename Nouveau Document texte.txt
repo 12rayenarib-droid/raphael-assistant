@@ -1,0 +1,17 @@
+@'
+PROJET RAPHAËL — ARCHITECTURE TECHNIQUE ET SPÉCIFICATIONS
+
+1. Noyau principal :
+Le système fonctionne entièrement en local sur le poste de travail grâce à Ollama. Le modèle de langage principal chargé de la conversation est "raphael", basé sur Qwen 2.5 (3 milliards de paramètres) avec une fenêtre de contexte étendue à 8192 tokens.
+
+2. Gestion de la mémoire :
+- Mémoire épisodique et faits personnels : enregistrés dans "memoire_raphael.json" avec système de calibrage sur 15 validations avant passage en mode autonome.
+- Gestion temporelle : les événements datés (comme un examen ou un rendez-vous) reçoivent une date d'expiration automatique et s'effacent le lendemain.
+
+3. Base documentaire (RAG sémantique) :
+Les documents placés dans le dossier "documents_raphael" sont découpés en paragraphes de 800 caractères avec un chevauchement de 150 caractères, puis vectorisés via le modèle "nomic-embed-text" dans "index_documents.json".
+
+4. Prochaines évolutions prévues :
+- Synthèse vocale (TTS) pour permettre à Raphaël de lire ses annonces et réponses à voix haute.
+- Ajout éventuel d'un module OCR pour lire les documents scannés sous forme d'images.
+'@ | Set-Content -Path "documents_raphael\specifications_raphael.txt" -Encoding UTF8
